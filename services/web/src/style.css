@@ -9,6 +9,14 @@
   -webkit-text-size-adjust: 100%;
 }
 
+/* Installed on iOS with a translucent status bar, the page is laid out one
+   status-bar height short, leaving a dead band at the bottom of the screen.
+   Growing the root by that inset makes the layout reach the bottom edge.
+   The inset is 0 everywhere else, so this does nothing there. */
+html {
+  min-height: calc(100% + env(safe-area-inset-top));
+}
+
 * {
   /* Remove overscroll behavior */
   overscroll-behavior: none;
