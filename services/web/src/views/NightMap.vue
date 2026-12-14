@@ -182,7 +182,6 @@ const menuItems = [
   { place: 'pizzeria', label: 'Pizzeria', paths: ['M4 21V9l8-6 8 6v12', 'M10 21v-6h4v6'] },
   { to: '/pizzeria', label: 'My shop', paths: ['M3 9l1.5-5h15L21 9', 'M4 9v11h16V9', 'M3 9a3 3 0 0 0 6 0a3 3 0 0 0 6 0a3 3 0 0 0 6 0'] },
   { place: 'bank', label: 'Bank', paths: ['M3 10l9-6 9 6', 'M5 10v8M10 10v8M14 10v8M19 10v8', 'M3 21h18'] },
-  { to: '/info', label: 'Info', paths: ['M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18z', 'M12 11v6', 'M12 7.5v.5'] },
 ];
 
 // Same wording as the place screen, so the player hears one voice.
@@ -363,7 +362,7 @@ onBeforeUnmount(() => {
 .nm-bottom { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); display: flex; justify-content: center; align-items: center; gap: 36px; }
 .nm-signal { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 72px); left: 16px; right: 16px; margin: 0; background: #1F1705; border: 2px solid #FFC857; color: #FFDB8A; border-radius: 16px; padding: 10px 14px; font-size: 14px; font-weight: 700; text-align: center; }
 .nm-scrim { position: absolute; inset: 0; background: rgba(5, 7, 13, 0.78); }
-.nm-menu { position: absolute; left: 24px; right: 24px; bottom: calc(env(safe-area-inset-bottom, 0px) + 136px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.nm-menu { position: absolute; left: 24px; right: 24px; bottom: calc(env(safe-area-inset-bottom, 0px) + 136px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .nm-menu-item { display: flex; flex-direction: column; align-items: center; gap: 8px; color: #F2F5FA; text-decoration: none; }
 .nm-menu-icon { width: 64px; height: 64px; border-radius: 999px; background: #0B1220; border: 2px solid #FF8A3D; color: #FFB27A; display: flex; align-items: center; justify-content: center; }
 .nm-menu-label { font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 700; font-size: 14px; line-height: 1.1; text-align: center; }
