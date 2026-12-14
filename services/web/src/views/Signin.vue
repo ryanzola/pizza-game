@@ -15,7 +15,7 @@
         <div class="w-full flex flex-col gap-4">
           <button 
             @click="signInWithGoogle"
-            class="w-full flex justify-center items-center gap-3 bg-[#1c1c1e] hover:bg-[#2c2c2e] active:bg-[#3a3a3c] active:scale-[0.98] transition-all duration-200 text-white font-semibold text-lg py-4 px-6 rounded-2xl border border-gray-800 shadow-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+            class="game-btn game-btn-ghost w-full text-lg py-4 px-6"
           >
             <img class="w-6 h-6 shrink-0" src="../assets/google.svg" alt="Google">
             Continue with Google

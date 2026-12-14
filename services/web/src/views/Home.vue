@@ -1,6 +1,6 @@
 <template>
-  <div class="bg-[#000000] h-full flex flex-col text-white relative">
-    <div class="hero relative h-56 md:h-80 overflow-hidden bg-[#1c1c1e] shadow-sm rounded-b-3xl shrink-0">
+  <div class="bg-[#05070D] h-full flex flex-col text-white relative">
+    <div class="hero relative h-56 md:h-80 overflow-hidden bg-[#0B1220] shadow-sm rounded-b-3xl shrink-0">
       <p class="absolute top-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded-full z-20 backdrop-blur-md">v{{ version }}</p>
 
       <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10 transition-opacity"></div>
@@ -14,7 +14,7 @@
         <div>
           <h2 class="text-white text-3xl font-bold tracking-tight shadow-sm mb-1">Ryan's Pizzeria</h2>
           <div v-if="hasActiveSession" class="flex items-center gap-2 mt-1">
-            <span class="bg-blue-500/90 text-white text-xs font-bold px-2 py-1 rounded-md backdrop-blur-md">
+            <span class="bg-blue-500 text-blue-950 text-xs font-extrabold px-2 py-1 rounded-md">
               {{ isNearPizzeria ? 'At Store' : 'Out for Delivery' }}
             </span>
             <span class="text-gray-300 text-sm font-medium drop-shadow-md">
@@ -25,12 +25,12 @@
 
         <!-- Session Controls -->
         <button v-if="!hasActiveSession" @click="startSession"
-                class="bg-green-500 hover:bg-green-600 text-white px-3 py-1.5 rounded-full text-xs font-bold shadow-md backdrop-blur-md transition-colors flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                class="game-btn game-btn-go px-4 py-2 !rounded-full text-sm">
+          <span class="w-2 h-2 rounded-full bg-blue-950 animate-pulse"></span>
           Start Session
         </button>
         <button v-else @click="endSession"
-                class="bg-red-500/80 hover:bg-red-500 text-white px-3 py-1.5 rounded-full text-xs font-bold shadow-md backdrop-blur-md transition-colors border border-red-400/30 flex items-center gap-1.5">
+                class="game-btn game-btn-danger px-4 py-2 !rounded-full text-sm">
           End Session
         </button>
       </div>
@@ -54,7 +54,7 @@
 
     <!-- Loading Overlay -->
     <div class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm" v-if="loading">
-      <div class="bg-[#1c1c1e] p-5 rounded-3xl shadow-2xl flex flex-col items-center gap-4 border border-gray-800 min-w-[140px]">
+      <div class="bg-[#0B1220] p-5 rounded-3xl shadow-2xl flex flex-col items-center gap-4 border-2 border-gray-800 min-w-[140px]">
         <svg class="animate-spin h-10 w-10 text-blue-500" viewBox="0 0 24 24">
            <circle class="opacity-20" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
            <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -100,8 +100,11 @@ const signalBanner = computed(() => {
 
 // Getters mapped from location module
 const isNearPizzeria = computed(() => store.getters['location/isNearPizzeria']);
-const isNearRestaurantDepot = computed(() => store.getters['location/isNearRestaurantDepot']);
-const isNearBakery = computed(() => store.getters['location/isNearBakery']);
+// The map opens this as a sheet for one specific place; without that it
+// falls back to wherever the player is standing.
+const props = defineProps({ place: { type: String, default: null } });
+const isNearRestaurantDepot = computed(() => props.place ? props.place === 'depot' : store.getters['location/isNearRestaurantDepot']);
+const isNearBakery = computed(() => props.place ? props.place === 'bakery' : store.getters['location/isNearBakery']);
 
 // Session logic
 const hasActiveSession = computed(() => {

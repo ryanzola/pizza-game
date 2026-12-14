@@ -1,19 +1,16 @@
 <template>
-  <div class="bg-[#000000] h-full flex flex-col text-white">
+  <div class="bg-[#05070D] h-full flex flex-col text-white">
 
-    <!-- Header with back button -->
+    <!-- Header. Stepping back lives in the dock, like every other screen. -->
     <div class="px-4 pt-6 pb-3 shrink-0 flex items-center gap-3">
-      <button @click="goBack" class="w-10 h-10 bg-[#1c1c1e] border border-gray-800 rounded-xl grid place-content-center">
-        <ChevronLeftIcon class="w-5 h-5 text-white" />
-      </button>
-      <h1 class="text-xl font-bold tracking-tight">Delivery Details</h1>
+      <h1 class="text-2xl font-bold tracking-tight">Delivery Details</h1>
     </div>
 
     <!-- Scrollable content -->
     <div class="flex-1 overflow-y-auto px-4 pb-6 space-y-4">
 
       <!-- Map Container -->
-      <div class="rounded-2xl overflow-hidden border border-gray-800 shadow-lg bg-[#1c1c1e] relative">
+      <div class="rounded-2xl overflow-hidden border-2 border-gray-800 shadow-lg bg-[#0B1220] relative">
         <img
           v-if="order"
           :src="mapUrl"
@@ -21,7 +18,7 @@
           class="w-full h-52 object-cover"
           loading="eager"
         />
-        <div v-else class="w-full h-52 bg-[#2c2c2e] animate-pulse"></div>
+        <div v-else class="w-full h-52 bg-[#131C2E] animate-pulse"></div>
 
         <!-- Status pill overlay -->
         <span v-if="order" class="absolute top-3 right-3 inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold leading-none tracking-wide backdrop-blur-md" :class="statusBadgeClasses">
@@ -30,7 +27,7 @@
       </div>
 
       <!-- Address Card -->
-      <div v-if="order" class="bg-[#1c1c1e] rounded-2xl p-5 border border-gray-800 shadow-sm">
+      <div v-if="order" class="bg-[#0B1220] rounded-2xl p-5 border-2 border-gray-800 shadow-sm">
         <div class="flex items-start gap-3">
           <div class="w-10 h-10 bg-blue-500/20 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
             <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
@@ -44,7 +41,7 @@
       </div>
 
       <!-- Order Info Card -->
-      <div v-if="order" class="bg-[#1c1c1e] rounded-2xl p-5 border border-gray-800 shadow-sm space-y-4">
+      <div v-if="order" class="bg-[#0B1220] rounded-2xl p-5 border-2 border-gray-800 shadow-sm space-y-4">
         <h2 class="text-base font-bold text-gray-300 uppercase tracking-wider">Order Info</h2>
 
         <div class="space-y-3">
@@ -52,7 +49,7 @@
           <div>
             <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Items</p>
             <ul class="flex flex-wrap gap-2">
-              <li v-for="(item, i) in order.items" :key="i" class="bg-[#2c2c2e] text-gray-300 text-sm px-3 py-1.5 rounded-lg font-medium">
+              <li v-for="(item, i) in order.items" :key="i" class="bg-[#131C2E] text-gray-300 text-sm px-3 py-1.5 rounded-lg font-medium">
                 {{ item }}
               </li>
             </ul>
@@ -100,9 +97,9 @@
     </div>
 
     <!-- Sticky Bottom Action -->
-    <div v-if="order" class="sticky mt-auto bottom-0 left-0 right-0 z-40 bg-[#121212]/90 backdrop-blur-xl border-t border-gray-800 pb-safe pt-3 px-4 rounded-t-3xl">
+    <div v-if="order" class="sticky mt-auto bottom-0 left-0 right-0 z-40 bg-[#05070D]/90 backdrop-blur-xl border-t border-gray-800 pb-safe pt-3 px-4 rounded-t-3xl">
       <div class="max-w-md mx-auto flex flex-col gap-2 pb-4">
-        <button @click="openInMaps" class="action-btn bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white shadow-lg shadow-blue-500/30">
+        <button @click="openInMaps" class="action-btn game-btn game-btn-go">
           <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
           <span class="font-bold text-lg">Open in Maps</span>
         </button>
@@ -115,7 +112,6 @@
 import { ref, computed, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useStore } from 'vuex';
-import { ChevronLeftIcon } from '@heroicons/vue/24/solid';
 import { db } from '../firebase/init';
 import { doc, getDoc } from 'firebase/firestore';
 import { formatDistance, bearingToCompass } from '../store/storeUtils';
@@ -174,9 +170,6 @@ const formatTimestamp = (ts) => {
   return `${month} ${day}, ${hours}:${minutes} ${ampm}`;
 };
 
-const goBack = () => {
-  router.back();
-};
 
 const openInMaps = () => {
   if (!order.value) return;

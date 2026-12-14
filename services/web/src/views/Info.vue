@@ -1,9 +1,9 @@
 <template>
-  <div class="bg-[#000000] flex-1 overflow-y-auto w-full flex flex-col items-center">
+  <div class="bg-[#05070D] flex-1 overflow-y-auto w-full flex flex-col items-center">
     <div class="w-full max-w-md p-4 pb-32 space-y-6">
       
       <!-- Profile Card -->
-      <section class="bg-[#1c1c1e] p-5 rounded-3xl shadow-sm border border-gray-800 flex flex-col gap-5">
+      <section class="bg-[#0B1220] p-5 rounded-3xl shadow-sm border-2 border-gray-800 flex flex-col gap-5">
         <div class="flex items-center gap-5">
           <span class="relative flex shrink-0 overflow-hidden rounded-full h-20 w-20 border-2 border-gray-700">
             <img class="absolute h-full w-full object-cover" :src="$store.getters.user?.picture || '../assets/pizza.svg'" alt="ME">
@@ -14,13 +14,13 @@
           </div>
         </div>
 
-        <button class="w-full font-semibold text-lg text-red-500 bg-red-500/10 hover:bg-red-500/20 active:bg-red-500/30 border border-red-500/20 py-3 rounded-2xl transition-colors" @click="logOut">
+        <button class="game-btn game-btn-danger w-full text-lg py-3" @click="logOut">
           Log Out
         </button>
       </section>
 
       <!-- Achievements Section -->
-      <section class="bg-[#1c1c1e] p-5 rounded-3xl shadow-sm border border-gray-800">
+      <section class="bg-[#0B1220] p-5 rounded-3xl shadow-sm border-2 border-gray-800">
         <h2 class="text-xl font-bold text-white mb-4 tracking-tight">Achievements</h2>
         <ul class="flex flex-col gap-3">
           <Achievement 
@@ -34,7 +34,7 @@
       </section>
 
       <!-- Settings Card -->
-      <section class="bg-[#1c1c1e] p-5 rounded-3xl shadow-sm border border-gray-800">
+      <section class="bg-[#0B1220] p-5 rounded-3xl shadow-sm border-2 border-gray-800">
         <div class="flex items-center justify-between">
           <div class="flex flex-col">
             <h2 class="text-xl font-bold text-white tracking-tight leading-tight">Developer Mode</h2>

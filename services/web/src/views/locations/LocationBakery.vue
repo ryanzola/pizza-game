@@ -1,28 +1,28 @@
 <template>
   <div class="bakery-container h-full w-full flex flex-col pt-6 pb-6 px-4">
     <div class="flex justify-between items-end mb-6">
-      <h1 class="font-serif text-3xl font-medium tracking-wide text-[#4A3B32]">The Bakery</h1>
-      <p class="text-sm font-medium text-[#AA8E76] font-sans tracking-widest uppercase">Fresh Prep</p>
+      <h1 class="font-display font-extrabold text-3xl font-medium tracking-wide text-[#FFE9CC]">The Bakery</h1>
+      <p class="text-sm font-medium text-[#C9B8A3] font-sans tracking-widest uppercase">Fresh Prep</p>
     </div>
 
     <!-- Bakery Content -->
     <div class="flex-1 flex flex-col gap-5">
       
       <!-- Bread Inventory Card -->
-      <div class="bg-white/80 backdrop-blur-md rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[#F5E6DA]">
+      <div class="bg-[#14100B] rounded-3xl p-6 border-2 border-[#3A2C1C]">
         <div class="flex gap-4 items-center mb-4">
-          <div class="w-16 h-16 rounded-2xl bg-[#FFF5EA] flex items-center justify-center shrink-0 border border-[#FFE8D6]">
+          <div class="w-16 h-16 rounded-2xl bg-[#1F1810] flex items-center justify-center shrink-0 border-2 border-[#3A2C1C]">
             <span class="text-3xl">🍞</span>
           </div>
           <div class="flex-1">
-            <h3 class="font-serif text-xl text-[#5C4535] mb-0.5">Fresh Bread</h3>
-            <p class="text-[#8C7A6B] text-sm leading-relaxed font-sans">Artisan loaves for sandwiches, wraps, and subs.</p>
+            <h3 class="font-display font-extrabold text-xl text-[#FFE9CC] mb-0.5">Fresh Bread</h3>
+            <p class="text-[#C9B8A3] text-sm leading-relaxed font-sans">Artisan loaves for sandwiches, wraps, and subs.</p>
           </div>
         </div>
 
         <!-- Stock Bar -->
         <div v-if="breadData" class="mt-2">
-          <div class="w-full h-3 bg-[#F5E6DA] rounded-full overflow-hidden mb-2">
+          <div class="w-full h-3 bg-[#2A2016] rounded-full overflow-hidden mb-2">
             <div 
               class="h-full rounded-full transition-all duration-500"
               :class="breadStockColor"
@@ -30,50 +30,50 @@
             ></div>
           </div>
           <div class="flex justify-between items-center">
-            <p class="text-[#8C7A6B] text-xs font-sans">{{ breadData.current }} / {{ breadData.max }} loaves</p>
+            <p class="text-[#C9B8A3] text-xs font-sans">{{ breadData.current }} / {{ breadData.max }} loaves</p>
             <p v-if="breadDeficit > 0" class="text-[#D4A373] text-xs font-semibold">Need {{ breadDeficit }} loaves</p>
-            <p v-else class="text-green-600 text-xs font-semibold">Fully Stocked ✓</p>
+            <p v-else class="text-green-400 text-xs font-semibold">Fully Stocked ✓</p>
           </div>
         </div>
 
-        <div v-if="breadDeficit > 0" class="mt-4 flex justify-between items-center bg-[#FFF5EA] rounded-2xl px-4 py-3 border border-[#FFE8D6]">
-          <span class="text-[#5C4535] font-serif text-sm">Restock Cost</span>
+        <div v-if="breadDeficit > 0" class="mt-4 flex justify-between items-center bg-[#1F1810] rounded-2xl px-4 py-3 border-2 border-[#3A2C1C]">
+          <span class="text-[#FFE9CC] font-display font-extrabold text-sm">Restock Cost</span>
           <span class="text-[#D4A373] font-bold text-lg">${{ breadRestockCost.toFixed(2) }}</span>
         </div>
       </div>
 
       <!-- Custom Cakes (locked) -->
-      <div class="bg-white/80 backdrop-blur-md rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[#F5E6DA] flex gap-4 items-center opacity-70">
-        <div class="w-16 h-16 rounded-2xl bg-[#FFF5EA] flex items-center justify-center shrink-0 border border-[#FFE8D6]">
+      <div class="bg-[#14100B] rounded-3xl p-6 border-2 border-[#3A2C1C] flex gap-4 items-center opacity-70">
+        <div class="w-16 h-16 rounded-2xl bg-[#1F1810] flex items-center justify-center shrink-0 border-2 border-[#3A2C1C]">
           <span class="text-3xl grayscale opacity-50">🎂</span>
         </div>
         <div>
-          <h3 class="font-serif text-xl text-[#5C4535] mb-1 flex items-center gap-2">
+          <h3 class="font-display font-extrabold text-xl text-[#FFE9CC] mb-1 flex items-center gap-2">
             Custom Cakes
-            <span class="bg-[#F5E6DA] text-[#8C7A6B] text-[10px] uppercase font-bold px-2 py-0.5 rounded-full tracking-wider">Locked</span>
+            <span class="bg-[#2A2016] text-[#C9B8A3] text-[10px] uppercase font-bold px-2 py-0.5 rounded-full tracking-wider">Locked</span>
           </h3>
-          <p class="text-[#8C7A6B] text-sm leading-relaxed font-sans mt-0.5">High-margin dessert orders. Available at level 5.</p>
+          <p class="text-[#C9B8A3] text-sm leading-relaxed font-sans mt-0.5">High-margin dessert orders. Available at level 5.</p>
         </div>
       </div>
 
     </div>
 
     <!-- Bottom Action Bar -->
-    <div class="sticky mt-auto bottom-0 left-0 right-0 z-40 bg-gradient-to-t from-[#FAEDDF] via-[#FAEDDF]/95 to-transparent pb-safe pt-8 px-4 rounded-t-3xl -mx-4">
+    <div class="sticky mt-auto bottom-0 left-0 right-0 z-40 bg-gradient-to-t from-[#05070D] via-[#05070D]/95 to-transparent pb-safe pt-8 px-4 rounded-t-3xl -mx-4">
       <div class="max-w-md mx-auto pb-4">
         <!-- Balance info -->
         <div v-if="breadDeficit > 0" class="flex justify-between items-center mb-3 text-sm font-sans">
-          <span class="text-[#8C7A6B]">Pizzeria Balance</span>
-          <span class="font-bold" :class="canAfford ? 'text-green-600' : 'text-red-500'">${{ pizzeriaBalance.toFixed(2) }}</span>
+          <span class="text-[#C9B8A3]">Pizzeria Balance</span>
+          <span class="font-bold" :class="canAfford ? 'text-green-400' : 'text-red-500'">${{ pizzeriaBalance.toFixed(2) }}</span>
         </div>
 
         <button 
-          class="bakery-btn w-full shadow-[0_10px_40px_rgba(212,163,115,0.4)]"
+          class="game-btn game-btn-gold w-full h-[60px]"
           :disabled="breadDeficit <= 0 || !canAfford || isRestocking"
-          :class="{ 'opacity-50 cursor-not-allowed': breadDeficit <= 0 || !canAfford || isRestocking }"
+          :class="{ 'cursor-not-allowed': breadDeficit <= 0 || !canAfford || isRestocking }"
           @click="restockBread"
         >
-          <span class="font-sans font-bold text-lg tracking-wide">
+          <span class="text-lg">
             {{ isRestocking ? 'Restocking…' : breadDeficit <= 0 ? 'Fully Stocked' : 'Pickup Bread Supply' }}
           </span>
         </button>
@@ -84,11 +84,11 @@
 
     <!-- Success Overlay -->
     <transition name="bakery-fade">
-      <div v-if="showSuccess" class="fixed inset-0 z-[200] flex items-center justify-center bg-[#D4A373]/10 backdrop-blur-sm" @click="showSuccess = false">
-        <div class="bg-white rounded-3xl p-8 shadow-2xl text-center border border-[#F5E6DA]">
+      <div v-if="showSuccess" class="fixed inset-0 z-[200] flex items-center justify-center bg-[#05070D]/80 backdrop-blur-sm" @click="showSuccess = false">
+        <div class="bg-[#14100B] rounded-3xl p-8 shadow-2xl text-center border-2 border-[#3A2C1C]">
           <span class="text-5xl block mb-3">🍞</span>
-          <h2 class="font-serif text-2xl text-[#4A3B32] mb-1">Bread Stocked!</h2>
-          <p class="text-[#8C7A6B] text-sm font-sans">Fresh loaves delivered to the pizzeria</p>
+          <h2 class="font-display font-extrabold text-2xl text-[#FFE9CC] mb-1">Bread Stocked!</h2>
+          <p class="text-[#C9B8A3] text-sm font-sans">Fresh loaves delivered to the pizzeria</p>
         </div>
       </div>
     </transition>
@@ -142,11 +142,12 @@ const restockBread = async () => {
 
 <style lang="postcss" scoped>
 .bakery-container {
-  background: linear-gradient(135deg, #FFFAF5 0%, #FAEDDF 100%);
-  color: #4A3B32;
+  /* Warm-tinted night: still the bakery, but easy on the eyes and the battery. */
+  background: linear-gradient(180deg, #120D08 0%, #05070D 100%);
+  color: #FFE9CC;
 }
 
-.font-serif {
+.font-display font-extrabold {
   font-family: 'Playfair Display', Georgia, serif;
 }
 

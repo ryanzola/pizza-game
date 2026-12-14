@@ -5,19 +5,19 @@
       <label 
         :for="clickable ? undefined : `order-${order.id}`" 
         @click="clickable ? navigateToDetail() : null"
-        class="relative flex flex-col gap-3 p-4 bg-[#1c1c1e] border-2 shadow-sm rounded-2xl cursor-pointer transition-all duration-200"
+        class="relative flex flex-col gap-3 p-4 bg-[#0B1220] border-2 shadow-sm rounded-2xl cursor-pointer transition-all duration-200"
         :class="[
           highlight
             ? 'border-green-500 bg-green-900/15 ring-4 ring-green-900/30'
             : clickable 
-              ? 'border-gray-800 hover:border-gray-700 active:scale-[0.98] active:bg-[#252528]' 
-              : 'border-gray-800 hover:border-gray-700 peer-checked:border-blue-500 peer-checked:bg-blue-900/20 peer-checked:ring-4 peer-checked:ring-blue-900/30'
+              ? 'border-gray-800 hover:border-gray-700 active:scale-[0.98] active:bg-gray-800' 
+              : 'border-gray-800 hover:border-gray-700 peer-checked:border-blue-500 peer-checked:bg-blue-950 peer-checked:shadow-[0_0_18px_rgba(61,224,197,0.25)]'
         ]">
       
         <!-- Selection Indicator (only in selection mode) -->
         <div v-if="!clickable" class="absolute top-4 right-4 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors" 
-             :class="isChecked ? 'bg-blue-500 border-blue-500' : 'border-gray-600'">
-          <svg v-if="isChecked" class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+             :class="isChecked ? 'bg-blue-500 border-blue-500 text-blue-950' : 'border-gray-600'">
+          <svg v-if="isChecked" class="w-4 h-4 text-blue-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
         </div>
 
         <!-- Chevron (only in clickable mode) -->

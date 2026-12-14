@@ -142,7 +142,11 @@ export default {
       black: colors.black,
       white: colors.white,
       slate: colors.slate,
-      gray: colors.gray,
+      // Night Map ramp: every gray-* in the app resolves to the game's navy.
+      gray: {
+        50: '#F2F5FA', 100: '#E3E9F2', 200: '#CBD5E4', 300: '#B6C2D6', 400: '#9AA7BD',
+        500: '#7C8BA6', 600: '#4C5B78', 700: '#2A3A58', 800: '#1C2A44', 900: '#0B1220', 950: '#05070D',
+      },
       zinc: colors.zinc,
       neutral: colors.neutral,
       stone: colors.stone,
@@ -156,7 +160,11 @@ export default {
       teal: colors.teal,
       cyan: colors.cyan,
       sky: colors.sky,
-      blue: colors.blue,
+      // Primary accent. Named blue for history; it is the Night Map teal.
+      blue: {
+        50: '#E9FCF8', 100: '#CFF8F0', 200: '#AFF4E8', 300: '#8FF0DF', 400: '#3DE0C5',
+        500: '#3DE0C5', 600: '#2CCDB2', 700: '#1B8F7C', 800: '#0F5A4E', 900: '#0A3A33', 950: '#05201C',
+      },
       indigo: colors.indigo,
       violet: colors.violet,
       purple: colors.purple,
@@ -305,7 +313,9 @@ export default {
       DEFAULT: '1',
     },
     fontFamily: {
+      display: ['"Baloo 2"', 'ui-rounded', 'system-ui', 'sans-serif'],
       sans: [
+        '"Nunito Sans"',
         'ui-sans-serif',
         'system-ui',
         '-apple-system',

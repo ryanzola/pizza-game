@@ -19,7 +19,7 @@
 
       <!-- Card -->
       <div
-        class="relative w-full max-w-sm bg-[#1c1c1e] border border-green-500/40 rounded-3xl shadow-2xl px-6 py-7 text-center pointer-events-auto ring-8 ring-green-500/10"
+        class="relative w-full max-w-sm bg-[#0B1220] border border-green-500/40 rounded-3xl shadow-2xl px-6 py-7 text-center pointer-events-auto ring-8 ring-green-500/10"
         @click="dismiss"
       >
         <div class="check mx-auto mb-4 h-20 w-20 rounded-full bg-green-500 flex items-center justify-center shadow-lg shadow-green-500/40">

@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-[#000000] h-full flex flex-col text-white">
+  <div class="bg-[#05070D] h-full flex flex-col text-white">
     <!-- Header -->
     <div class="px-4 pt-6 pb-2 shrink-0">
       <h1 class="text-2xl font-bold tracking-tight">Profile</h1>
@@ -9,16 +9,16 @@
     <div class="flex-1 overflow-y-auto px-4 pb-6 pt-2 space-y-4">
 
       <!-- Identity card -->
-      <section class="bg-[#1c1c1e] rounded-3xl p-5 border border-gray-800 shadow-sm">
+      <section class="bg-[#0B1220] rounded-3xl p-5 border-2 border-gray-800 shadow-sm">
         <div class="flex items-center gap-4">
-          <div class="h-16 w-16 rounded-full bg-[#2c2c2e] border border-gray-700 shrink-0 overflow-hidden flex items-center justify-center text-3xl">
+          <div class="h-16 w-16 rounded-full bg-[#131C2E] border border-gray-700 shrink-0 overflow-hidden flex items-center justify-center text-3xl">
             <img v-if="userPhoto" :src="userPhoto" alt="Profile avatar" class="h-full w-full object-cover">
             <span v-else>🧑‍🍳</span>
           </div>
           <div class="flex flex-col min-w-0">
             <h2 class="text-xl font-bold tracking-tight text-white truncate">{{ userName || 'Driver' }}</h2>
             <p class="text-sm text-gray-400 truncate">{{ userEmail }}</p>
-            <span class="mt-2 self-start inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-blue-500/90 text-white backdrop-blur-md">
+            <span class="mt-2 self-start inline-flex items-center px-2.5 py-1 rounded-md text-xs font-extrabold bg-blue-500 text-blue-950">
               Level {{ level }}
             </span>
           </div>
@@ -29,7 +29,7 @@
       <section>
         <h2 class="text-base font-bold text-gray-300 uppercase tracking-wider mb-3">Lifetime Stats</h2>
         <div class="grid grid-cols-2 gap-3">
-          <div v-for="stat in stats" :key="stat.label" class="bg-[#1c1c1e] rounded-2xl p-4 border border-gray-800 shadow-sm">
+          <div v-for="stat in stats" :key="stat.label" class="bg-[#0B1220] rounded-2xl p-4 border-2 border-gray-800 shadow-sm">
             <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">{{ stat.label }}</p>
             <p class="text-2xl font-extrabold tracking-tight" :class="stat.color">
               <span v-if="stat.prefix" class="text-base text-gray-500 font-bold">{{ stat.prefix }}</span>{{ stat.value }}<span v-if="stat.suffix" class="text-base text-gray-500 font-bold ml-1">{{ stat.suffix }}</span>
@@ -50,12 +50,12 @@
           <li
             v-for="ach in mappedAchievements"
             :key="ach.id"
-            class="bg-[#1c1c1e] rounded-2xl p-4 border shadow-sm flex items-center gap-4 transition-colors"
+            class="bg-[#0B1220] rounded-2xl p-4 border shadow-sm flex items-center gap-4 transition-colors"
             :class="ach.unlocked ? 'border-blue-500/40' : 'border-gray-800 opacity-60'"
           >
             <div
               class="shrink-0 h-12 w-12 rounded-xl flex items-center justify-center text-2xl border"
-              :class="ach.unlocked ? 'bg-blue-500/20 border-blue-500/30' : 'bg-[#2c2c2e] border-gray-700 grayscale'"
+              :class="ach.unlocked ? 'bg-blue-500/20 border-blue-500/30' : 'bg-[#131C2E] border-gray-700 grayscale'"
             >
               {{ ach.icon }}
             </div>
@@ -72,7 +72,7 @@
       </section>
 
       <!-- Settings -->
-      <section class="bg-[#1c1c1e] rounded-3xl p-5 border border-gray-800 shadow-sm flex flex-col gap-5">
+      <section class="bg-[#0B1220] rounded-3xl p-5 border-2 border-gray-800 shadow-sm flex flex-col gap-5">
         <div class="flex items-center justify-between">
           <div class="flex flex-col">
             <h2 class="text-lg font-bold text-white tracking-tight leading-tight">Developer Mode</h2>
@@ -93,7 +93,7 @@
 
         <div class="w-full h-[1px] bg-gray-800"></div>
 
-        <button class="w-full font-semibold text-lg text-red-500 bg-red-500/10 hover:bg-red-500/20 active:bg-red-500/30 border border-red-500/20 py-3 rounded-2xl transition-colors" @click="logOut">
+        <button class="game-btn game-btn-danger w-full text-lg py-3" @click="logOut">
           Log Out
         </button>
         <p class="text-center text-xs text-gray-600">v{{ version }}</p>

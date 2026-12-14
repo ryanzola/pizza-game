@@ -2,7 +2,7 @@
   <main class="h-full flex flex-col relative w-full overflow-hidden">
     <router-view/>
   </main>
-  <Navbar v-if="$store.getters.isAuthenticated" />
+  <Navbar v-if="$store.getters.isAuthenticated && !$route.meta.hideNav" />
   <DeliveryCelebration />
   <AchievementOverlay />
   <InstallPrompt />

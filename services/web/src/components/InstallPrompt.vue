@@ -21,7 +21,7 @@
           <button 
             v-if="!isIosPrompt"
             @click="installApp" 
-            class="bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white text-xs font-bold py-1.5 px-3 rounded-lg transition-colors shadow-sm"
+            class="game-btn text-sm py-1.5 px-4 !rounded-xl"
           >
             Install
           </button>

@@ -1,8 +1,8 @@
 <template>
-  <div class="bg-[#000000] h-full flex flex-col text-white relative">
+  <div class="bg-[#05070D] h-full flex flex-col text-white relative">
     
     <!-- Hero Section -->
-    <div class="hero relative h-56 md:h-80 overflow-hidden bg-[#1c1c1e] shadow-sm rounded-b-3xl shrink-0">
+    <div class="hero relative h-56 md:h-80 overflow-hidden bg-[#0B1220] shadow-sm rounded-b-3xl shrink-0">
       <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10 transition-opacity"></div>
       <img src="../assets/pizzeria-inside.png" alt="the pizzeria storefront" class="absolute object-cover w-full h-full opacity-80">
 
@@ -29,7 +29,7 @@
         </div>
 
         <!-- Vault Balance -->
-        <div class="bg-[#1c1c1e] rounded-3xl p-5 border border-gray-800 shadow-sm flex flex-col gap-4 relative overflow-hidden">
+        <div class="bg-[#0B1220] rounded-3xl p-5 border-2 border-gray-800 shadow-sm flex flex-col gap-4 relative overflow-hidden">
           <div class="absolute -right-6 -top-6 w-24 h-24 bg-green-500/10 rounded-full blur-2xl"></div>
           
           <div class="flex justify-between items-center relative z-10">
@@ -50,7 +50,7 @@
         </div>
 
         <!-- Level Progress -->
-        <div v-if="finances" class="bg-[#1c1c1e] rounded-3xl p-5 border border-gray-800 shadow-sm">
+        <div v-if="finances" class="bg-[#0B1220] rounded-3xl p-5 border-2 border-gray-800 shadow-sm">
           <div class="flex justify-between items-center mb-3">
             <h2 class="text-lg font-bold text-white flex items-center gap-2">
               <span>⭐</span> Pizzeria Level
@@ -60,7 +60,7 @@
 
           <!-- XP Progress Bar -->
           <div class="mb-2">
-            <div class="w-full h-3 bg-[#2c2c2e] rounded-full overflow-hidden">
+            <div class="w-full h-3 bg-[#131C2E] rounded-full overflow-hidden">
               <div 
                 class="h-full bg-gradient-to-r from-orange-500 to-yellow-400 rounded-full transition-all duration-700"
                 :style="{ width: levelProgress + '%' }"
@@ -75,7 +75,7 @@
         </div>
 
         <!-- Inventory Status -->
-        <div v-if="inventory" class="bg-[#1c1c1e] rounded-3xl p-5 border border-gray-800 shadow-sm">
+        <div v-if="inventory" class="bg-[#0B1220] rounded-3xl p-5 border-2 border-gray-800 shadow-sm">
           <div class="flex justify-between items-center mb-4">
             <h2 class="text-lg font-bold text-white flex items-center gap-2">
               <span>📦</span> Inventory Status
@@ -90,7 +90,7 @@
             <div 
               v-for="item in allResources" 
               :key="item.key"
-              class="bg-[#2c2c2e] rounded-xl p-3 flex flex-col items-center gap-1.5 border border-gray-700/30"
+              class="bg-[#131C2E] rounded-xl p-3 flex flex-col items-center gap-1.5 border border-gray-700/30"
             >
               <span class="text-xl">{{ item.icon }}</span>
               <div class="w-full h-1.5 bg-gray-700 rounded-full overflow-hidden">
@@ -100,7 +100,8 @@
                   :style="{ width: getPercent(item) + '%' }"
                 ></div>
               </div>
-              <span class="text-[9px] text-gray-500 uppercase tracking-wider font-bold leading-none text-center">{{ item.label }}</span>
+              <span class="text-[10px] text-gray-400 uppercase tracking-wider font-bold leading-none text-center">{{ item.label }}</span>
+              <span class="text-xs font-extrabold leading-none" :class="item.data.current < item.data.max ? 'text-[#FFC857]' : 'text-gray-400'">{{ item.data.current }}/{{ item.data.max }}</span>
             </div>
           </div>
         </div>

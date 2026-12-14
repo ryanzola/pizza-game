@@ -1,4 +1,4 @@
-# 🍕 PizzaManGo
+# Pizza 🥭
 
 **A location-based pizza delivery game.**
 

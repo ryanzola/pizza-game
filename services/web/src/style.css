@@ -1,6 +1,6 @@
 :root {
   color-scheme: light dark;
-  background-color: #000000;
+  background-color: #05070D;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -50,12 +50,48 @@ body {
   @apply mb-[88px];
 }
 
+body {
+  @apply font-sans bg-[#05070D] text-gray-50;
+}
+
 h1 {
   @apply text-2xl font-bold;
 }
 
+/* Game voice: every heading speaks in the rounded display face. */
+h1, h2, h3 {
+  @apply font-display font-extrabold tracking-normal;
+}
+
 button {
-  @apply px-5 py-2 text-base font-normal bg-gray-800 border border-transparent focus:outline-4 focus-visible:outline-4 focus:outline-indigo-700 focus-visible:outline-indigo-700 hover:border-indigo-700 transition-colors duration-200 ease-out;
+  @apply px-5 py-2 text-base font-bold bg-gray-800 border border-transparent focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3DE0C5] transition-colors duration-200 ease-out;
+}
+
+/* Chunky, pressable game buttons: a solid lip underneath that the button
+   sinks into on tap. Variants only set colours. */
+.game-btn {
+  @apply font-display font-extrabold rounded-2xl border-0 flex items-center justify-center gap-2 text-center;
+  background-color: var(--btn, #FF8A3D);
+  color: var(--btn-ink, #1A0E04);
+  box-shadow: 0 5px 0 var(--btn-lip, #B3541A);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.2s ease;
+}
+.game-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--btn-lip, #B3541A);
+}
+.game-btn:disabled {
+  --btn: #1C2A44; --btn-ink: #7C8BA6; --btn-lip: #0B1220;
+  cursor: not-allowed;
+}
+.game-btn-go { --btn: #3DE0C5; --btn-ink: #04201B; --btn-lip: #1B8F7C; }
+.game-btn-gold { --btn: #FFC857; --btn-ink: #1F1705; --btn-lip: #A87A1C; }
+.game-btn-danger { --btn: #FF6B6B; --btn-ink: #2A0606; --btn-lip: #A83232; }
+.game-btn-ghost { --btn: #0B1220; --btn-ink: #F2F5FA; --btn-lip: #1C2A44; box-shadow: 0 5px 0 var(--btn-lip), inset 0 0 0 2px #1C2A44; }
+
+/* The standard panel every screen is built from. */
+.game-card {
+  @apply bg-gray-900 border-2 border-gray-800 rounded-3xl;
 }
 
 .card {
