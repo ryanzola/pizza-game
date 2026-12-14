@@ -31,41 +31,16 @@ if ('serviceWorker' in navigator) {
 }
 
 import { onAuthStateChanged } from 'firebase/auth'
-import { auth, db } from './firebase/init'
-import { doc, getDoc, setDoc } from 'firebase/firestore'
+import { auth } from './firebase/init'
 
 let app;
 
-onAuthStateChanged(auth, async (user) => {
-  if (user) {
-    try {
-      const userDocRef = doc(db, 'users', user.uid);
-      const userDocSnap = await getDoc(userDocRef);
-
-      let userData;
-      if (userDocSnap.exists()) {
-        userData = userDocSnap.data();
-      } else {
-        // Create a new user profile document
-        userData = {
-          email: user.email,
-          name: user.displayName,
-          picture: user.photoURL,
-          bank_amount: 0,
-          savings_amount: 0,
-        };
-        await setDoc(userDocRef, userData);
-      }
-
-      // Add uid to the payload for easier reference
-      store.dispatch('fetchUser', { ...userData, uid: user.uid });
-    } catch (e) {
-      console.error("Error fetching or creating user profile:", e);
-      store.dispatch('logOut');
-    }
-  } else {
-    store.dispatch('fetchUser', null);
-  }
+// Firebase Auth is the only authority on who is signed in. The first callback
+// tells us whether a saved session exists, so the app mounts straight onto the
+// right screen; it never waits on the network, and a failed profile read never
+// signs anyone out (see the authChanged action).
+onAuthStateChanged(auth, (user) => {
+  store.dispatch('authChanged', user);
 
   if (!app) {
     app = createApp(App)

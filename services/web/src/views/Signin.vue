@@ -9,19 +9,22 @@
             <h1 class="text-6xl select-none leading-none">🥭</h1>
           </div>
           <h1 class="text-4xl font-extrabold text-white tracking-tighter drop-shadow-md">Deliver Pizza</h1>
-          <p class="text-gray-400 text-base font-medium tracking-tight">Sign in with your Google account<br>to start delivering.</p>
+          <p class="text-gray-400 text-base font-medium tracking-tight">Continue with Google to start delivering.<br>New here? The same button sets you up.</p>
         </div>
         
         <div class="w-full flex flex-col gap-4">
           <button 
             @click="signInWithGoogle"
+            :disabled="signingIn"
+            :aria-busy="signingIn"
             class="game-btn game-btn-ghost w-full text-lg py-4 px-6"
           >
-            <img class="w-6 h-6 shrink-0" src="../assets/google.svg" alt="Google">
-            Continue with Google
+            <span v-if="signingIn" class="w-5 h-5 shrink-0 border-2 border-current border-t-transparent rounded-full animate-spin" aria-hidden="true"></span>
+            <img v-else class="w-6 h-6 shrink-0" src="../assets/google.svg" alt="">
+            {{ signingIn ? 'Waiting for Google…' : 'Continue with Google' }}
           </button>
           
-          <div v-if="error" class="text-red-400 text-sm text-center mt-2 bg-red-900/20 p-3 rounded-xl border border-red-900/50 backdrop-blur-sm animate-pulse">
+          <div v-if="error" role="alert" class="text-red-300 text-sm font-bold text-center mt-2 bg-red-900/20 p-3 rounded-xl border-2 border-red-900/50">
             {{ error }}
           </div>
         </div>
@@ -30,37 +33,54 @@
 </template>
 
 <script setup>
-import { ref, watch, onMounted } from 'vue';
+import { ref, watch } from 'vue';
 import { useStore } from 'vuex';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { auth } from '../firebase/init';
 import { signInWithPopup, GoogleAuthProvider } from "firebase/auth";
 
 const store = useStore();
+const route = useRoute();
 const router = useRouter();
 const error = ref(null);
+const signingIn = ref(false);
 
-onMounted(() => {
-  if (store.state.user) {
-    router.push('/');
-  }
+// Signed in (the store hears it from Firebase): go where they were headed.
+// Only same-site paths are honoured.
+watch(() => store.state.user, (user) => {
+  if (!user) return;
+  const target = route.query.redirect;
+  router.replace(typeof target === 'string' && target.startsWith('/') && !target.startsWith('//') ? target : '/');
 });
 
-watch(() => store.state.user, (newUser) => {
-  if (newUser) {
-    router.push('/');
-  }
-});
+// Closing the window isn't an error worth reporting.
+const SILENT = ['auth/popup-closed-by-user', 'auth/cancelled-popup-request', 'auth/user-cancelled'];
+const MESSAGES = {
+  'auth/popup-blocked': 'Your browser blocked the sign-in window. Allow pop-ups for this site, then try again.',
+  'auth/network-request-failed': "Can't reach Google right now. Check your connection and try again.",
+  'auth/unauthorized-domain': "Sign-in isn't set up for this address.",
+  'auth/user-disabled': 'This account has been disabled.',
+  'auth/too-many-requests': 'Too many attempts. Wait a minute, then try again.',
+};
 
 const signInWithGoogle = async () => {
+  if (signingIn.value) return;
   const provider = new GoogleAuthProvider();
+  // Always offer the account chooser, so a shared device never signs
+  // someone into the previous player's account without asking.
+  provider.setCustomParameters({ prompt: 'select_account' });
 
+  error.value = null;
+  signingIn.value = true;
   try {
-    error.value = null; // Clear previous errors
     await signInWithPopup(auth, provider);
+    // New players are signed up by the same step: the store creates their
+    // profile on first sign-in.
   } catch (err) {
     console.error('Error during authentication:', err);
-    error.value = err.message;
+    if (!SILENT.includes(err.code)) error.value = MESSAGES[err.code] ?? "Couldn't sign you in. Please try again.";
+  } finally {
+    signingIn.value = false;
   }
 };
 </script>
