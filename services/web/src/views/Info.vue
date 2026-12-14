@@ -142,7 +142,6 @@ export default {
     async logOut() {
       try {
         await this.$store.dispatch('logOut');
-        this.$router.push('/');
       } catch (error) {
         console.error(error);
       }

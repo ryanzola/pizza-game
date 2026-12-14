@@ -1,7 +1,7 @@
 import { createStore } from 'vuex'
 import { signOut } from "firebase/auth";
 import { auth, db, functions } from '../firebase/init'
-import { doc, getDoc, updateDoc, collection, addDoc, serverTimestamp, setDoc } from 'firebase/firestore'
+import { doc, getDoc, updateDoc, collection, addDoc, serverTimestamp, setDoc, onSnapshot } from 'firebase/firestore'
 import { initMessaging } from '../firebase/init';
 import { getToken, onMessage } from "firebase/messaging";
 import { httpsCallable } from "firebase/functions";
@@ -16,6 +16,14 @@ import inventory from './inventory';
 import createPersistedState from "vuex-persistedstate";
 
 let wakeLockSentinel = null;
+// Live subscription to the signed-in player's profile document.
+let profileUnsubscribe = null;
+let messageListenerAttached = false;
+
+const stopProfileListener = () => {
+  if (profileUnsubscribe) profileUnsubscribe();
+  profileUnsubscribe = null;
+};
 
 const store = createStore({
   modules: {
@@ -102,38 +110,82 @@ const store = createStore({
         wakeLockSentinel = null;
       }
     },
-    async logOut({ commit, dispatch }) {
+    // Sign out. Listeners are torn down first so nothing is still reading as
+    // the session ends; the auth callback then clears the user (authChanged).
+    async logOut({ dispatch }) {
       try {
-        console.log("Signing out...");
-        await signOut(auth);
-        console.log("Signed out successfully.");
-        commit('SET_USER', null);
+        stopProfileListener();
         dispatch('achievements/stopAchievementListeners');
-
-        localStorage.removeItem('vuex');
+        dispatch('orders/stopListeningToQueuedOrders');
+        dispatch('inventory/stopListeningToInventory');
+        await signOut(auth);
       }
       catch (error) {
         console.error("Error during sign out:", error);
         throw error;
       }
     },
-    async fetchUser({ commit, dispatch }, user) {
-      if (user) {
-        commit("SET_USER", user);
-        dispatch('achievements/initAchievementListeners');
-        dispatch('initializeMessaging', user.uid);
-      } else {
-        commit("SET_USER", null);
+    // Called on every Firebase auth state change (sign-in, sign-out, and once
+    // at startup with the saved session, if any).
+    authChanged({ commit, dispatch, state }, authUser) {
+      stopProfileListener();
+
+      if (!authUser) {
+        dispatch('achievements/stopAchievementListeners');
+        commit('SET_USER', null);
+        commit('SET_SESSION');
+        return;
       }
+
+      const uid = authUser.uid;
+      // Start from the copy saved on this device (same player only), so the
+      // app is usable at once and offline; otherwise from what Auth knows.
+      const saved = state.user?.uid === uid ? state.user : null;
+      if (!saved) commit('SET_SESSION');
+      commit('SET_USER', saved ?? {
+        uid,
+        email: authUser.email,
+        name: authUser.displayName,
+        picture: authUser.photoURL,
+        bank_amount: 0,
+        savings_amount: 0,
+      });
+
+      // Then follow the profile live. Firestore retries on its own through
+      // dead spots, so a failed read costs nothing and never ends the session.
+      const profileRef = doc(db, 'users', uid);
+      profileUnsubscribe = onSnapshot(profileRef, (snap) => {
+        if (snap.exists()) {
+          commit('SET_USER', { ...snap.data(), uid });
+          return;
+        }
+        // First sign-in: this is the sign-up. The rules only accept a profile
+        // with zero balances; the listener then delivers it back to us.
+        setDoc(profileRef, {
+          email: authUser.email,
+          name: authUser.displayName,
+          picture: authUser.photoURL,
+          bank_amount: 0,
+          savings_amount: 0,
+        }).catch((e) => console.error('Could not create player profile:', e));
+      }, (e) => console.error('Profile listener stopped:', e));
+
+      dispatch('achievements/initAchievementListeners');
+      // Registers for push only if the player already said yes; asking
+      // happens from Profile, on a tap.
+      dispatch('initializeMessaging', { uid });
     },
-    async initializeMessaging({ state }, uid) {
-      if (!('Notification' in window)) return;
+    // prompt: true may show the browser's permission dialog, so only pass it
+    // from a tap. Resolves to the resulting Notification.permission.
+    async initializeMessaging({ state }, { uid = state.user?.uid, prompt = false } = {}) {
+      if (!('Notification' in window) || !uid) return 'unsupported';
+      if (Notification.permission !== 'granted' && !prompt) return Notification.permission;
 
       try {
         const messaging = await initMessaging();
-        if (!messaging) return;
+        if (!messaging) return 'unsupported';
 
-        const permission = await Notification.requestPermission();
+        const permission = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
         if (permission === 'granted') {
           try {
             // For testing/production this requires a valid VAPID key in the .env file
@@ -150,12 +202,19 @@ const store = createStore({
             console.log('FCM getToken error (likely missing VAPID key):', e.message);
           }
 
-          onMessage(messaging, (payload) => {
-            console.log('Message received. ', payload);
-            alert(`🚨 ${payload.notification.title}\n${payload.notification.body}`);
-          });
+          if (!messageListenerAttached) {
+            messageListenerAttached = true;
+            onMessage(messaging, (payload) => {
+              console.log('Message received. ', payload);
+              alert(`🚨 ${payload.notification.title}\n${payload.notification.body}`);
+            });
+          }
         }
-      } catch (e) { console.error('Error initializing FCM:', e) }
+        return permission;
+      } catch (e) {
+        console.error('Error initializing FCM:', e);
+        return Notification.permission;
+      }
     },
     async fetchSavings({ commit, state }) {
       try {

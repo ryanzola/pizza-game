@@ -59,16 +59,16 @@ const router = createRouter({
   routes
 })
 
-router.beforeEach((to, from, next) => {
-  if (to.matched.some(record => record.meta.requiresAuth)) {
-    if (!store.getters.isAuthenticated) {
-      next('/signin'); // Redirect to home or login page
-    } else {
-      next(); // Proceed to route
-    }
-  } else {
-    next(); // Does not require auth, make sure to always call next() dumb-dumb!
+// The one place that decides where a signed-out or signed-in visitor may go.
+router.beforeEach((to) => {
+  const signedIn = store.getters.isAuthenticated;
+
+  if (to.matched.some(record => record.meta.requiresAuth) && !signedIn) {
+    // Remember where they were headed so sign-in can take them there.
+    return { path: '/signin', query: to.fullPath === '/' ? {} : { redirect: to.fullPath } };
   }
+  if (to.path === '/signin' && signedIn) return '/';
+  return true;
 })
 
 export default router

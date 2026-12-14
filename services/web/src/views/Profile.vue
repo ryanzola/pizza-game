@@ -93,6 +93,18 @@
 
         <div class="w-full h-[1px] bg-gray-800"></div>
 
+        <!-- Push alerts: asked for here, on a tap, never on sign-in. -->
+        <div v-if="alerts !== 'unsupported'" class="flex items-center justify-between gap-4">
+          <div class="flex flex-col">
+            <h2 class="text-lg font-bold text-white tracking-tight leading-tight">Alerts</h2>
+            <p class="text-gray-400 text-sm mt-1">{{ alertsHint }}</p>
+          </div>
+          <button v-if="alerts === 'default'" class="game-btn game-btn-go shrink-0 px-4 py-2 text-sm" @click="enableAlerts">Turn on</button>
+          <span v-else class="shrink-0 text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md" :class="alerts === 'granted' ? 'bg-blue-500 text-blue-950' : 'bg-gray-800 text-gray-400'">{{ alerts === 'granted' ? 'On' : 'Blocked' }}</span>
+        </div>
+
+        <div class="w-full h-[1px] bg-gray-800"></div>
+
         <button class="game-btn game-btn-danger w-full text-lg py-3" @click="logOut">
           Log Out
         </button>
@@ -104,9 +116,8 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useStore } from 'vuex';
-import { useRouter } from 'vue-router';
 import achievementsData from '../../../../functions/data/achievements.json';
 
 const store = useStore();
@@ -116,7 +127,7 @@ const ACHIEVEMENT_CATALOG = achievementsData.achievements;
 
 const userName = computed(() => {
   const user = store.getters.user;
-  return user?.displayName || user?.email?.split('@')[0] || 'Driver';
+  return user?.name || user?.displayName || user?.email?.split('@')[0] || 'Driver';
 });
 
 const userPhoto = computed(() => {
@@ -158,16 +169,25 @@ const formatDate = (timestamp) => {
   return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 };
 
-const router = useRouter();
 
 const toggleDebugMode = () => {
   store.commit('TOGGLE_DEBUG_MODE');
 };
 
+// 'default' | 'granted' | 'denied' | 'unsupported'
+const alerts = ref('Notification' in window ? Notification.permission : 'unsupported');
+const alertsHint = computed(() => ({
+  granted: 'Push alerts are on for this device.',
+  denied: "Blocked in this browser's settings.",
+}[alerts.value] ?? 'Get a push when something needs you.'));
+const enableAlerts = async () => {
+  alerts.value = await store.dispatch('initializeMessaging', { prompt: true });
+};
+
+// The app shell sends signed-out players to the sign-in screen.
 const logOut = async () => {
   try {
     await store.dispatch('logOut');
-    router.push('/signin');
   } catch (error) {
     console.error('Logout failed', error);
   }
