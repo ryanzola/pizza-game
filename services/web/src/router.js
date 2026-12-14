@@ -2,7 +2,6 @@ import { createRouter, createWebHistory } from 'vue-router'
 import Signin from './views/Signin.vue'
 import Deliveries from './views/Deliveries.vue'
 import DeliveryDetail from './views/DeliveryDetail.vue'
-import Info from './views/Info.vue'
 import PastDeliveries from './views/PastDeliveries.vue'
 import Pizzeria from './views/Pizzeria.vue'
 import Profile from './views/Profile.vue'
@@ -39,8 +38,7 @@ const routes = [
   },
   {
     path: '/info',
-    component: Info,
-    meta: { requiresAuth: true },
+    redirect: '/profile',
   },
   {
     path: '/info/past-deliveries',
