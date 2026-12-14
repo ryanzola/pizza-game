@@ -12,7 +12,7 @@
 
       <div class="absolute bottom-4 left-4 right-4 z-20 flex justify-between items-end" v-if="!isNearRestaurantDepot && !isNearBakery">
         <div>
-          <h2 class="text-white text-3xl font-bold tracking-tight shadow-sm mb-1">Ryan's Pizzeria</h2>
+          <h1 class="text-white text-3xl font-bold tracking-tight shadow-sm mb-1">Orders</h1>
           <div v-if="hasActiveSession" class="flex items-center gap-2 mt-1">
             <span class="bg-blue-500 text-blue-950 text-xs font-extrabold px-2 py-1 rounded-md">
               {{ isNearPizzeria ? 'At Store' : 'Out for Delivery' }}

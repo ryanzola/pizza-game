@@ -3,11 +3,8 @@
        multi-root component in dev, which the parent <transition> can't swap. -->
   <div class="px-4 pt-6 space-y-4 flex flex-col flex-1 w-full" :class="selected.length > 0 || $store.state.debug_mode ? 'pb-32' : 'pb-6'">
     <!-- Extra bottom padding when the fixed action bar is shown so the last card can scroll clear of it. -->
-    <div class="flex justify-between items-end mb-2">
-      <h1 class="text-2xl font-bold tracking-tight text-white">Active Orders</h1>
-      <p v-if="isGenerating" class="text-sm font-medium text-blue-400 animate-pulse">Generating orders…</p>
-      <p v-else-if="pendingOrders.length > 0" class="text-sm font-medium text-gray-500">{{ pendingOrders.length }} available</p>
-    </div>
+    <p v-if="isGenerating" class="text-sm font-bold text-blue-400 animate-pulse">Generating orders…</p>
+    <p v-else-if="pendingOrders.length > 0" class="text-sm font-bold text-gray-500">{{ pendingOrders.length }} available</p>
 
     <!-- Active Orders List -->
     <ul class="orders-list flex flex-col gap-3 flex-1">

@@ -10,7 +10,7 @@
       <img src="../assets/bank.png" alt="The Bank" class="absolute object-cover w-full h-full opacity-80">
 
       <div class="absolute bottom-4 left-4 right-4 z-20">
-        <h2 class="text-white text-3xl font-bold tracking-tight shadow-sm mb-1">National Bank</h2>
+        <h1 class="text-white text-3xl font-bold tracking-tight shadow-sm mb-1">Bank</h1>
         <div class="flex items-center gap-2">
           <span 
             class="text-xs font-bold px-2 py-1 rounded-md backdrop-blur-md"
@@ -26,7 +26,6 @@
     <div class="flex-1 overflow-y-auto flex flex-col px-4 pt-6 pb-6">
       <DebugLocation />
       
-      <h1 class="text-2xl font-bold tracking-tight text-white mb-4">Account Summary</h1>
 
       <div class="bg-[#0B1220] rounded-3xl p-5 border-2 border-gray-800 shadow-sm flex flex-col gap-4">
         

@@ -179,8 +179,8 @@ const menuOpen = ref(false);
 // 'ok' | 'low' | 'out' — the shop needs restocking.
 const stockStatus = computed(() => store.getters['inventory/stockStatus']);
 const menuItems = [
-  { place: 'pizzeria', label: 'Pizzeria', paths: ['M4 21V9l8-6 8 6v12', 'M10 21v-6h4v6'] },
-  { to: '/pizzeria', label: 'My shop', paths: ['M3 9l1.5-5h15L21 9', 'M4 9v11h16V9', 'M3 9a3 3 0 0 0 6 0a3 3 0 0 0 6 0a3 3 0 0 0 6 0'] },
+  { place: 'pizzeria', label: 'Orders', paths: ['M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z', 'M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2', 'M9 12h6M9 16h4'] },
+  { to: '/pizzeria', label: 'Inventory', paths: ['M12 3l8 4v10l-8 4-8-4V7z', 'M4 7l8 4 8-4', 'M12 11v10'] },
   { place: 'bank', label: 'Bank', paths: ['M3 10l9-6 9 6', 'M5 10v8M10 10v8M14 10v8M19 10v8', 'M3 21h18'] },
 ];
 
