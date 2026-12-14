@@ -34,7 +34,7 @@ const store = createStore({
         started_at: null,
         ended_at: null
       },
-      version: '1.26.08.24'
+      version: '1.26.12.13'
     }
   },
   getters: {

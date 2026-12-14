@@ -2,7 +2,7 @@
   <div class="h-full flex flex-col text-white relative">
     
     <!-- Hero Section -->
-    <div class="hero relative h-56 md:h-80 overflow-hidden bg-[#1c1c1e] shadow-sm rounded-b-3xl shrink-0">
+    <div class="hero relative h-56 md:h-80 overflow-hidden bg-[#0B1220] shadow-sm rounded-b-3xl shrink-0">
       <p class="absolute top-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded-full z-20 backdrop-blur-md">v{{ version }}</p>
       
       <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
@@ -14,7 +14,7 @@
         <div class="flex items-center gap-2">
           <span 
             class="text-xs font-bold px-2 py-1 rounded-md backdrop-blur-md"
-            :class="isNearBank ? 'bg-blue-500/90 text-white' : 'bg-gray-600/70 text-gray-200'"
+            :class="isNearBank ? 'bg-blue-500 text-blue-950' : 'bg-gray-600/70 text-gray-200'"
           >
             {{ isNearBank ? 'At Branch' : 'Out of Range' }}
           </span>
@@ -28,7 +28,7 @@
       
       <h1 class="text-2xl font-bold tracking-tight text-white mb-4">Account Summary</h1>
 
-      <div class="bg-[#1c1c1e] rounded-3xl p-5 border border-gray-800 shadow-sm flex flex-col gap-4">
+      <div class="bg-[#0B1220] rounded-3xl p-5 border-2 border-gray-800 shadow-sm flex flex-col gap-4">
         
         <div class="flex justify-between items-center">
           <div class="flex flex-col">
@@ -60,12 +60,11 @@
     </div>
 
     <!-- Sticky Bottom Action Bar -->
-    <div class="sticky mt-auto bottom-0 left-0 right-0 z-40 bg-[#121212]/90 backdrop-blur-xl border-t border-gray-800 pb-safe pt-3 px-4 rounded-t-3xl">
+    <div class="sticky mt-auto bottom-0 left-0 right-0 z-40 bg-[#05070D]/90 backdrop-blur-xl border-t border-gray-800 pb-safe pt-3 px-4 rounded-t-3xl">
       <div class="max-w-md mx-auto flex flex-col gap-2 pb-4">
         <button 
           v-if="debug_mode || isNearBank" 
-          class="action-btn text-white transition-all duration-200"
-          :class="bank_amount > 0 ? 'bg-green-500 hover:bg-green-600 active:bg-green-700 shadow-[0_0_15px_rgba(34,197,94,0.3)]' : 'bg-gray-700 opacity-50 cursor-not-allowed'"
+          class="action-btn game-btn game-btn-gold"
           @click="deposit"
           :disabled="bank_amount <= 0 || depositing"
         >
@@ -74,7 +73,7 @@
         <p v-if="depositMessage" class="text-center text-sm font-semibold" :class="depositMessage.error ? 'text-red-400' : 'text-green-400'">
           {{ depositMessage.text }}
         </p>
-        <div v-if="!(debug_mode || isNearBank)" class="action-btn bg-[#2c2c2e] text-gray-400 border border-gray-700 flex items-center justify-center cursor-not-allowed">
+        <div v-if="!(debug_mode || isNearBank)" class="action-btn bg-gray-900 text-gray-400 border-2 border-dashed border-gray-700 flex items-center justify-center">
           <span class="font-semibold text-base">Travel to bank to deposit</span>
         </div>
       </div>

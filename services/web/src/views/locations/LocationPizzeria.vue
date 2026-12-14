@@ -1,6 +1,8 @@
 <template>
-  <!-- Extra bottom padding when the fixed action bar is shown so the last card can scroll clear of it. -->
+  <!-- The root must be the first node: a comment above it makes this a
+       multi-root component in dev, which the parent <transition> can't swap. -->
   <div class="px-4 pt-6 space-y-4 flex flex-col flex-1 w-full" :class="selected.length > 0 || $store.state.debug_mode ? 'pb-32' : 'pb-6'">
+    <!-- Extra bottom padding when the fixed action bar is shown so the last card can scroll clear of it. -->
     <div class="flex justify-between items-end mb-2">
       <h1 class="text-2xl font-bold tracking-tight text-white">Active Orders</h1>
       <p v-if="isGenerating" class="text-sm font-medium text-blue-400 animate-pulse">Generating orders…</p>
@@ -24,8 +26,8 @@
       </div>
 
       <!-- Empty State -->
-      <div v-if="pendingOrders.length === 0 && !isGenerating && !isOutOfStock" class="flex flex-col items-center justify-center py-12 px-4 text-center bg-[#1c1c1e] rounded-2xl border border-gray-800 shadow-sm">
-        <div class="w-16 h-16 bg-[#2c2c2e] rounded-full flex items-center justify-center mb-3">
+      <div v-if="pendingOrders.length === 0 && !isGenerating && !isOutOfStock" class="flex flex-col items-center justify-center py-12 px-4 text-center bg-[#0B1220] rounded-2xl border-2 border-gray-800 shadow-sm">
+        <div class="w-16 h-16 bg-[#131C2E] rounded-full flex items-center justify-center mb-3">
             <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
         </div>
         <h3 class="text-lg font-bold text-white">No active orders</h3>
@@ -34,12 +36,12 @@
 
       <!-- Loading Skeleton -->
       <div v-if="isGenerating" class="flex flex-col gap-3">
-        <div v-for="n in 6" :key="n" class="bg-[#1c1c1e] rounded-2xl border border-gray-800 p-4 animate-pulse">
+        <div v-for="n in 6" :key="n" class="bg-[#0B1220] rounded-2xl border-2 border-gray-800 p-4 animate-pulse">
           <div class="flex gap-3 items-center">
-            <div class="w-10 h-10 bg-[#2c2c2e] rounded-full shrink-0"></div>
+            <div class="w-10 h-10 bg-[#131C2E] rounded-full shrink-0"></div>
             <div class="flex-1 space-y-2">
-              <div class="h-4 bg-[#2c2c2e] rounded w-3/4"></div>
-              <div class="h-3 bg-[#2c2c2e] rounded w-1/2"></div>
+              <div class="h-4 bg-[#131C2E] rounded w-3/4"></div>
+              <div class="h-3 bg-[#131C2E] rounded w-1/2"></div>
             </div>
           </div>
         </div>
@@ -50,16 +52,16 @@
          icons + pb-10) so it never rides behind the nav mid-scroll the way
          sticky did. Rendered only when it has content; otherwise it's an
          empty shelf covering the list. -->
-    <div v-if="selected.length > 0 || $store.state.debug_mode" class="fixed bottom-[88px] left-0 right-0 z-40 bg-[#121212]/90 backdrop-blur-xl border-t border-gray-800 pt-3 px-4 rounded-t-3xl">
+    <div v-if="selected.length > 0 || $store.state.debug_mode" class="fixed bottom-[88px] left-0 right-0 z-40 bg-[#05070D]/90 backdrop-blur-xl border-t border-gray-800 pt-3 px-4 rounded-t-3xl">
       <div class="max-w-md mx-auto flex flex-col gap-2 pb-4">
         <!-- Debug Controls: only show in debug mode -->
         <div v-if="selected.length === 0 && $store.state.debug_mode" class="flex gap-2">
-          <button class="action-btn bg-[#2c2c2e] text-white hover:bg-[#3a3a3c] flex-1 border border-gray-700" @click="generateBatch">Generate Orders</button>
-          <button class="action-btn bg-red-500/20 text-red-500 hover:bg-red-500/30 flex-1 border border-red-500/30" @click="clearQueuedOrders">Clear</button>
+          <button class="action-btn game-btn game-btn-ghost flex-1" @click="generateBatch">Generate Orders</button>
+          <button class="action-btn game-btn game-btn-danger flex-1" @click="clearQueuedOrders">Clear</button>
         </div>
         
-        <button v-if="selected.length > 0" class="action-btn bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white shadow-lg shadow-blue-500/30" @click="setDeliveries">
-          <span class="font-bold text-lg mx-auto">Take Deliveries ({{ selected.length }})</span>
+        <button v-if="selected.length > 0" class="action-btn game-btn" @click="setDeliveries">
+          <span class="text-lg mx-auto">Start Run · {{ selected.length }} {{ selected.length === 1 ? 'stop' : 'stops' }}</span>
           <ChevronDoubleRightIcon class="absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 opacity-80" />
         </button>
       </div>

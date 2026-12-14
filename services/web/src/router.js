@@ -1,9 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Signin from './views/Signin.vue'
-import Home from './views/Home.vue'
 import Deliveries from './views/Deliveries.vue'
 import DeliveryDetail from './views/DeliveryDetail.vue'
-import Bank from './views/Bank.vue'
 import Info from './views/Info.vue'
 import PastDeliveries from './views/PastDeliveries.vue'
 import Pizzeria from './views/Pizzeria.vue'
@@ -14,10 +12,16 @@ import store from './store/store.js'
 const routes = [
   { path: '/signin', component: Signin },
   {
+    // The map is home. Lazy: keeps MapLibre out of the main bundle.
     path: '/',
-    component: Home,
-    meta: { requiresAuth: true },
+    component: () => import('./views/NightMap.vue'),
+    meta: { requiresAuth: true, hideNav: true },
   },
+  // Places (pizzeria, bakery, depot, bank) are not pages: they open as sheets
+  // over the map when you reach them. Old addresses land on the map.
+  { path: '/place', redirect: '/' },
+  { path: '/bank', redirect: '/' },
+  { path: '/map', redirect: '/' },
   {
     path: '/deliveries',
     component: Deliveries,
@@ -31,11 +35,6 @@ const routes = [
   {
     path: '/pizzeria',
     component: Pizzeria,
-    meta: { requiresAuth: true },
-  },
-  {
-    path: '/bank',
-    component: Bank,
     meta: { requiresAuth: true },
   },
   {
