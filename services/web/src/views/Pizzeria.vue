@@ -8,7 +8,7 @@
 
       <div class="absolute bottom-4 left-4 right-4 z-20">
         <div class="flex justify-between items-end">
-          <h2 class="text-white text-3xl font-bold tracking-tight shadow-sm mb-1">Ryan's Pizzeria</h2>
+          <h1 class="text-white text-3xl font-bold tracking-tight shadow-sm mb-1">Inventory</h1>
 
           <!-- Level Badge -->
           <div v-if="finances" class="flex flex-col items-center bg-black/50 backdrop-blur-md rounded-xl px-3 py-2 border border-gray-700/50">
@@ -24,10 +24,6 @@
       <div class="px-4 pt-6 space-y-4 flex flex-col flex-1 pb-24">
         <DebugLocation />
         
-        <div class="flex justify-between items-end mb-2">
-          <h1 class="text-2xl font-bold tracking-tight text-white">Business Overview</h1>
-        </div>
-
         <!-- Vault Balance -->
         <div class="bg-[#0B1220] rounded-3xl p-5 border-2 border-gray-800 shadow-sm flex flex-col gap-4 relative overflow-hidden">
           <div class="absolute -right-6 -top-6 w-24 h-24 bg-green-500/10 rounded-full blur-2xl"></div>
