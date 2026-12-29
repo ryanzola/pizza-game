@@ -170,9 +170,6 @@ const openPlace = (key) => {
 };
 const closeSheet = () => {
   sheet.value = null;
-  // The place screen stops the stock listener when it closes; the map's
-  // low-stock badge still needs it.
-  store.dispatch('inventory/listenToInventory');
 };
 
 const menuOpen = ref(false);
