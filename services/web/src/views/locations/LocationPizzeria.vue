@@ -97,18 +97,11 @@ const hasActiveSession = computed(() => {
   return session.status === 'active' && !session.ended_at;
 });
 
-// Watch for arrival at pizzeria — auto-generate orders (only with active session)
-watch([isNearPizzeria, hasActiveSession], async ([isNear, isActive]) => {
-  if (isNear && isActive && !hasGeneratedThisVisit.value && pendingOrders.value.length === 0 && !isOutOfStock.value) {
-    await generateBatch();
-  }
-  if (!isNear) {
-    hasGeneratedThisVisit.value = false;
-  }
-}, { immediate: true });
-
 const isOutOfStock = computed(() => store.getters['inventory/isOutOfStock']);
 const depletedResources = computed(() => store.getters['inventory/depletedResources']);
+// The board as the server has it right now, not a copy left from an earlier visit.
+const boardLoaded = computed(() => store.state.orders.queuedLoaded);
+
 
 const generateBatch = async () => {
   if (isGenerating.value || isOutOfStock.value) return;
@@ -127,6 +120,18 @@ const generateBatch = async () => {
     isGenerating.value = false;
   }
 };
+
+// Auto-generate orders on arrival (only with an active session), once we
+// know the board is really empty. Keep this below everything it uses: it
+// runs immediately, and this sheet mounts on arrival.
+watch([isNearPizzeria, hasActiveSession, boardLoaded], async ([isNear, isActive, loaded]) => {
+  if (isNear && isActive && loaded && !hasGeneratedThisVisit.value && pendingOrders.value.length === 0 && !isOutOfStock.value) {
+    await generateBatch();
+  }
+  if (!isNear) {
+    hasGeneratedThisVisit.value = false;
+  }
+}, { immediate: true });
 
 const toggleOrderSelection = (id) => {
   const index = selected.value.findIndex(selectedId => selectedId === id);

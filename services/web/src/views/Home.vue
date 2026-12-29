@@ -120,7 +120,6 @@ const endSession = () => store.dispatch('end_session');
 onMounted(() => {
   try {
     store.dispatch('orders/listenToQueuedOrders');
-    store.dispatch('inventory/listenToInventory');
   } catch (error) {
     console.error('Error starting listeners:', error);
   } finally {
@@ -129,8 +128,8 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  // The stock listener belongs to the map, which keeps it for its badge.
   store.dispatch('orders/stopListeningToQueuedOrders');
-  store.dispatch('inventory/stopListeningToInventory');
 });
 
 </script>

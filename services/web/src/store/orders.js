@@ -22,6 +22,9 @@ const inFlight = new Set();
 
 const state = {
   orders: [],
+  // True once the live queued-orders listener has delivered its first
+  // snapshot, i.e. `orders` reflects the board right now, not a leftover.
+  queuedLoaded: false,
   selected_orders: [],
   waitTime: baseWaitTime,
   // Deliveries confirmed by the server that haven't been celebrated yet
@@ -48,6 +51,9 @@ const mutations = {
   },
   SELECT_ORDER(state, orderId) {
     state.selected_orders.push(orderId);
+  },
+  SET_QUEUED_LOADED(state, loaded) {
+    state.queuedLoaded = loaded;
   },
   SET_ORDERS(state, orders = []) {
     state.orders = orders; // Overwrite for snapshot listener
@@ -166,15 +172,17 @@ const actions = {
         newOrders.push({ id: doc.id, ...doc.data() });
       });
       commit('SET_ORDERS', newOrders);
+      commit('SET_QUEUED_LOADED', true);
     }, (error) => {
       console.error("Error listening to queued orders:", error);
     });
   },
-  stopListeningToQueuedOrders() {
+  stopListeningToQueuedOrders({ commit }) {
     if (queuedOrdersUnsubscribe) {
       queuedOrdersUnsubscribe();
       queuedOrdersUnsubscribe = null;
     }
+    commit('SET_QUEUED_LOADED', false);
   },
   async attachUserToOrders({ commit, rootState }, orderIds) {
     try {
